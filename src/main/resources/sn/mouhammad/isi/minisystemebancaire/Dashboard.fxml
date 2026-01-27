@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainBorderPane" prefHeight="700.0" prefWidth="1100.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sn.mouhammad.isi.minisystemebancaire.controller.DashboardController"
+            stylesheets="@style.css">
+
+    <left>
+        <VBox spacing="10.0" styleClass="sidebar" prefWidth="200.0">
+            <padding>
+                <Insets top="20.0" bottom="20.0" left="15.0" right="15.0"/>
+            </padding>
+            <children>
+                <Label text="🏦 My Bank" styleClass="app-title" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                
+                <Separator/>
+                
+                <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Button text="📊 Dashboard" onAction="#afficherDashboard" styleClass="menu-btn" prefWidth="170.0"/>
+                        <Button text="👥 Clients" onAction="#afficherClients" styleClass="menu-btn" prefWidth="170.0"/>
+                        <Button text="💳 Comptes" onAction="#afficherComptes" styleClass="menu-btn" prefWidth="170.0"/>
+                        <Button text="💵 Transactions" styleClass="menu-btn" prefWidth="170.0"/>
+                        <Button text="📋 Rapports" styleClass="menu-btn" prefWidth="170.0"/>
+                    </children>
+                </VBox>
+                
+                <Separator/>
+                
+                <VBox spacing="10.0">
+                    <children>
+                        <Button text="👤 Admin" onAction="#afficherAdmin" styleClass="menu-btn" prefWidth="170.0"/>
+                        <Button text="⚙️ Paramètres" onAction="#afficherParametres" styleClass="menu-btn" prefWidth="170.0"/>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox alignment="CENTER" spacing="20.0">
+            <Label text="Bienvenue dans My Bank" styleClass="header-text" style="-fx-font-size: 24px;"/>
+            <Label text="Sélectionnez une option dans le menu de gauche pour commencer" 
+                   style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;"/>
+        </VBox>
+    </center>
+
+</BorderPane>

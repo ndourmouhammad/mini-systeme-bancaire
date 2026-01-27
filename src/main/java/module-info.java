@@ -11,7 +11,9 @@ module sn.mouhammad.isi.minisystemebancaire {
     requires org.hibernate.orm.core;
 
     opens sn.mouhammad.isi.minisystemebancaire to javafx.fxml;
-    opens sn.mouhammad.isi.minisystemebancaire.entity to org.hibernate.orm.core;
+    opens sn.mouhammad.isi.minisystemebancaire.entity to org.hibernate.orm.core, javafx.base;
     exports sn.mouhammad.isi.minisystemebancaire;
     opens sn.mouhammad.isi.minisystemebancaire.enumeration to org.hibernate.orm.core;
+    exports sn.mouhammad.isi.minisystemebancaire.controller;
+    opens sn.mouhammad.isi.minisystemebancaire.controller to javafx.fxml;
 }

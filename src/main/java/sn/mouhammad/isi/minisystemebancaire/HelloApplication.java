@@ -10,9 +10,22 @@ import java.io.IOException;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        // 1. On charge le nouveau fichier FXML
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Dashboard.fxml"));
+
+        // 2. On charge la scène (taille adaptée au Dashboard)
+        Scene scene = new Scene(fxmlLoader.load(), 1100, 700);
+        
+        // 3. Chargement du fichier CSS
+        scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+
+        // 4. Titre de la fenêtre
+        stage.setTitle("My Bank - Gestion Bancaire");
+        
+        // 5. Empêcher le redimensionnement en dessous d'une taille minimale
+        stage.setMinWidth(900.0);
+        stage.setMinHeight(600.0);
+
         stage.setScene(scene);
         stage.show();
     }
