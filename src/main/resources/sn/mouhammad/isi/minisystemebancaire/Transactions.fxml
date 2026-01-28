@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.mouhammad.isi.minisystemebancaire.controller.TransactionController"
+      stylesheets="@style.css">
+    
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+    
+    <children>
+        <Label styleClass="header-text" text="Transactions et Historique" style="-fx-font-size: 22px;"/>
+
+        <HBox spacing="20.0">
+            <!-- Formulaire de Transaction -->
+            <VBox spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 5; -fx-padding: 15;" HBox.hgrow="NEVER" prefWidth="400.0">
+                <Label text="💸 Nouvelle Transaction" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #2c3e50;"/>
+                
+                <VBox spacing="5.0">
+                    <Label text="Type de transaction:"/>
+                    <ComboBox fx:id="comboTypeTransaction" prefWidth="Infinity" styleClass="search-box"/>
+                </VBox>
+                
+                <VBox spacing="5.0">
+                    <Label text="Compte Source:"/>
+                    <ComboBox fx:id="comboCompteSource" prefWidth="Infinity" styleClass="search-box" promptText="Sélectionner un compte"/>
+                </VBox>
+                
+                <VBox fx:id="vboxCompteDest" spacing="5.0">
+                    <Label text="Compte Destination:"/>
+                    <ComboBox fx:id="comboCompteDest" prefWidth="Infinity" styleClass="search-box" promptText="Sélectionner un compte"/>
+                </VBox>
+                
+                <VBox spacing="5.0">
+                    <Label text="Montant:"/>
+                    <TextField fx:id="txtMontant" promptText="Entrez le montant" styleClass="search-box"/>
+                </VBox>
+                
+                <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                    <Button text="Réinitialiser" onAction="#handleClear" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 8 15; -fx-cursor: hand;"/>
+                    <Button text="Effectuer" onAction="#handleEffectuerTransaction" styleClass="btn-primary"/>
+                </HBox>
+            </VBox>
+
+            <!-- Historique avec filtres -->
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                <HBox spacing="10.0" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-background-radius: 5; -fx-padding: 10;">
+                    <Label text="🔍 Filtres:"/>
+                    <ComboBox fx:id="comboFiltreType" promptText="Type" prefWidth="120.0" styleClass="search-box"/>
+                    <TextField fx:id="txtFiltreCompte" promptText="N° Compte" prefWidth="150.0" styleClass="search-box"/>
+                    <Button text="Filtrer" onAction="#handleFiltrer" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 8 15; -fx-cursor: hand;"/>
+                    <Button text="🔄" onAction="#handleRefresh" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 8 15; -fx-cursor: hand;"/>
+                </HBox>
+
+                <TableView fx:id="tableTransactions" styleClass="table-view" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="40.0"/>
+                        <TableColumn fx:id="colDate" text="Date" prefWidth="140.0"/>
+                        <TableColumn fx:id="colType" text="Type" prefWidth="80.0"/>
+                        <TableColumn fx:id="colMontant" text="Montant" prefWidth="90.0"/>
+                        <TableColumn fx:id="colSource" text="Source" prefWidth="120.0"/>
+                        <TableColumn fx:id="colDest" text="Destination" prefWidth="120.0"/>
+                        <TableColumn fx:id="colStatut" text="Statut" prefWidth="80.0"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+        </HBox>
+    </children>
+</VBox>

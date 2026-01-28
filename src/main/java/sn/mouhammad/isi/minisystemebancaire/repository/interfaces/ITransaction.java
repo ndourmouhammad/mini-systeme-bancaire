@@ -1,4 +1,8 @@
 package sn.mouhammad.isi.minisystemebancaire.repository.interfaces;
 
-public interface ITransaction {
+import sn.mouhammad.isi.minisystemebancaire.entity.Transaction;
+import java.util.List;
+
+public interface ITransaction extends ICrud<Transaction> {
+    List<Transaction> getTransactionsByCompte(int compteId);
 }

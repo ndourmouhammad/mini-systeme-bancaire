@@ -14,7 +14,7 @@ public class HelloApplication extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Dashboard.fxml"));
 
         // 2. On charge la scène (taille adaptée au Dashboard)
-        Scene scene = new Scene(fxmlLoader.load(), 1100, 700);
+        Scene scene = new Scene(fxmlLoader.load(), 1000, 600);
         
         // 3. Chargement du fichier CSS
         scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());

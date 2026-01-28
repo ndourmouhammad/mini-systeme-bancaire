@@ -59,6 +59,11 @@ public class DashboardController {
     }
 
     @FXML
+    public void afficherTransactions() {
+        loadView("Transactions.fxml");
+    }
+
+    @FXML
     public void afficherAdmin() {
         // Pour l'instant on affiche un message
         VBox messageBox = new VBox(20);

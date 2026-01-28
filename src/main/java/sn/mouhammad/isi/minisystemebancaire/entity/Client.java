@@ -39,7 +39,7 @@ public class Client {
     @Email(message = "Format d'email invalide")
     private String email;
 
-    @Column(name = "telephone", unique = true, nullable = false,  length = 20)
+    @Column(name = "telehone", unique = true, nullable = false,  length = 20)
     private String telephone;
 
     @Column(name = "adresse", nullable = true,  length = 50)
