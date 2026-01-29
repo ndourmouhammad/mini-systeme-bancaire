@@ -66,7 +66,7 @@ public class Client {
 
 
 
-    private Client(String nom, String prenom, String email, String telephone, String adresse, LocalDateTime date_inscription, StatutClient statut) {
+    public Client(String nom, String prenom, String email, String telephone, String adresse, LocalDateTime date_inscription, StatutClient statut) {
         this.nom = nom;
         this.prenom = prenom;
         this.email = email;

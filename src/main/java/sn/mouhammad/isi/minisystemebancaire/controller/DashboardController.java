@@ -59,6 +59,16 @@ public class DashboardController {
     }
 
     @FXML
+    public void afficherCredits() {
+        loadView("Credits.fxml");
+    }
+
+    @FXML
+    public void afficherCartes() {
+        loadView("Cartes.fxml");
+    }
+
+    @FXML
     public void afficherTransactions() {
         loadView("Transactions.fxml");
     }

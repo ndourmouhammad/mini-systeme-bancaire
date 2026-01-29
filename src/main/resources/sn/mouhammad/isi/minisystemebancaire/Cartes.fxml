@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="sn.mouhammad.isi.minisystemebancaire.controller.CarteBancaireController"
+      stylesheets="@style.css">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="Gestion des Cartes Bancaires" styleClass="header-text" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="20.0">
+        <!-- Formulaire de création de carte -->
+        <VBox spacing="10.0" styleClass="form-container" prefWidth="350.0" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #dee2e6;">
+            <Label text="Nouvelle Carte" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            
+            <Label text="Compte :"/>
+            <ComboBox fx:id="compteComboBox" prefWidth="320.0" promptText="Sélectionner un compte"/>
+            
+            <Label text="Code PIN (4 chiffres) :"/>
+            <PasswordField fx:id="pinField" promptText="Ex: 1234"/>
+            
+            <Separator/>
+            
+            <Label text="Détails générés automatiquement :"/>
+            <TextField fx:id="numeroField" editable="false" promptText="Numéro de carte"/>
+            <TextField fx:id="cvvField" editable="false" promptText="CVV"/>
+            
+            <Button text="Générer &amp; Créer" onAction="#handleCreerCarte" styleClass="action-btn" prefWidth="320.0" style="-fx-background-color: #28a745; -fx-text-fill: white;"/>
+        </VBox>
+
+        <!-- Liste des cartes -->
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+            <Label text="Mes Cartes" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <TableView fx:id="carteTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="numeroCol" prefWidth="180.0" text="Numéro" />
+                    <TableColumn fx:id="expCol" prefWidth="100.0" text="Expiration" />
+                    <TableColumn fx:id="statutCol" prefWidth="100.0" text="Statut" />
+                    <TableColumn fx:id="compteCol" prefWidth="120.0" text="Compte" />
+                    <TableColumn fx:id="cvvCol" prefWidth="100.0" text="CVV" />
+                </columns>
+            </TableView>
+            <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                <Button text="Bloquer/Débloquer" onAction="#handleToggleStatut" styleClass="action-btn" style="-fx-background-color: #ffc107;"/>
+                <Button text="Supprimer" onAction="#handleSupprimer" styleClass="action-btn" style="-fx-background-color: #dc3545; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

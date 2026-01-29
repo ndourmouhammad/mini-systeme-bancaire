@@ -28,6 +28,8 @@
                         <Button text="📊 Dashboard" onAction="#afficherDashboard" styleClass="menu-btn" prefWidth="170.0"/>
                         <Button text="👥 Clients" onAction="#afficherClients" styleClass="menu-btn" prefWidth="170.0"/>
                         <Button text="💳 Comptes" onAction="#afficherComptes" styleClass="menu-btn" prefWidth="170.0"/>
+                        <Button text="💰 Crédits" onAction="#afficherCredits" styleClass="menu-btn" prefWidth="170.0"/>
+                        <Button text="💳 Cartes" onAction="#afficherCartes" styleClass="menu-btn" prefWidth="170.0"/>
                         <Button text="💵 Transactions" onAction="#afficherTransactions" styleClass="menu-btn" prefWidth="170.0"/>
                         <Button text="📋 Rapports" styleClass="menu-btn" prefWidth="170.0"/>
                     </children>

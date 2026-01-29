@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="sn.mouhammad.isi.minisystemebancaire.controller.RemboursementController"
+      stylesheets="@style.css">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="Gestion des Remboursements" styleClass="header-text" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <VBox spacing="10.0" style="-fx-background-color: #e9ecef; -fx-padding: 15; -fx-border-radius: 5;">
+        <Label fx:id="creditInfoLabel" text="Détails du Crédit" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <Label fx:id="montantRestantLabel" text="Montant restant à rembourser : 0 FCFA"/>
+    </VBox>
+
+    <TableView fx:id="remboursementTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idCol" prefWidth="50.0" text="ID" />
+            <TableColumn fx:id="montantCol" prefWidth="150.0" text="Montant Payé" />
+            <TableColumn fx:id="dateCol" prefWidth="200.0" text="Date de Paiement" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+        <TextField fx:id="montantPayerField" promptText="Montant à payer" prefWidth="150.0"/>
+        <Button fx:id="btnPayer" text="💳 Payer l'échéance" onAction="#handlePayer" styleClass="action-btn" style="-fx-background-color: #28a745; -fx-text-fill: white;"/>
+        <Button text="Retour" onAction="#handleRetour" styleClass="action-btn" style="-fx-background-color: #6c757d; -fx-text-fill: white;"/>
+    </HBox>
+</VBox>
