@@ -10,13 +10,20 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 import sn.mouhammad.isi.minisystemebancaire.entity.Compte;
+import sn.mouhammad.isi.minisystemebancaire.entity.FraisBancaire;
 import sn.mouhammad.isi.minisystemebancaire.entity.Transaction;
 import sn.mouhammad.isi.minisystemebancaire.enumeration.StatutTransaction;
+import sn.mouhammad.isi.minisystemebancaire.enumeration.TypeFrais;
 import sn.mouhammad.isi.minisystemebancaire.enumeration.TypeTransaction;
 import sn.mouhammad.isi.minisystemebancaire.repository.implement.CompteRepository;
+import sn.mouhammad.isi.minisystemebancaire.repository.implement.FraisBancaireRepository;
 import sn.mouhammad.isi.minisystemebancaire.repository.implement.TransactionRepository;
 import sn.mouhammad.isi.minisystemebancaire.repository.interfaces.ICompte;
+import sn.mouhammad.isi.minisystemebancaire.repository.interfaces.IFraisBancaire;
 import sn.mouhammad.isi.minisystemebancaire.repository.interfaces.ITransaction;
+import sn.mouhammad.isi.minisystemebancaire.utils.BankingUtils;
+import sn.mouhammad.isi.minisystemebancaire.utils.NotificationUtils;
+import javafx.scene.control.Alert.AlertType;
 
 import java.net.URL;
 import java.time.format.DateTimeFormatter;
@@ -59,6 +66,7 @@ public class TransactionController implements Initializable {
 
     private ITransaction transactionRepository = new TransactionRepository();
     private ICompte compteRepository = new CompteRepository();
+    private IFraisBancaire fraisRepository = new FraisBancaireRepository();
     private ObservableList<Transaction> transactionList = FXCollections.observableArrayList();
     private ObservableList<Compte> compteList = FXCollections.observableArrayList();
 
@@ -189,11 +197,17 @@ public class TransactionController implements Initializable {
                     source.setSolde(source.getSolde() + montant);
                     break;
                 case RETRAIT:
-                    if (source.getSolde() < montant) {
-                        showAlert("Erreur", "Solde insuffisant.", Alert.AlertType.ERROR);
+                    int fraisRetrait = BankingUtils.calculerFrais(montant, TypeFrais.RETRAIT_GAB);
+                    if (source.getSolde() < (montant + fraisRetrait)) {
+                        showAlert("Erreur", "Solde insuffisant pour le retrait et les frais (" + fraisRetrait + " FCFA).", Alert.AlertType.ERROR);
                         return;
                     }
-                    source.setSolde(source.getSolde() - montant);
+                    source.setSolde(source.getSolde() - (montant + fraisRetrait));
+                    
+                    if (fraisRetrait > 0) {
+                        FraisBancaire fb = new FraisBancaire(source, TypeFrais.RETRAIT_GAB, fraisRetrait);
+                        fraisRepository.insert(fb);
+                    }
                     break;
                 case VIREMENT:
                     Compte dest = comboCompteDest.getValue();
@@ -205,13 +219,22 @@ public class TransactionController implements Initializable {
                         showAlert("Erreur", "Les comptes source et destination doivent être différents.", Alert.AlertType.ERROR);
                         return;
                     }
-                    if (source.getSolde() < montant) {
-                        showAlert("Erreur", "Solde insuffisant pour le virement.", Alert.AlertType.ERROR);
+                    
+                    int frais = BankingUtils.calculerFrais(montant, TypeFrais.VIREMENT);
+                    if (source.getSolde() < (montant + frais)) {
+                        showAlert("Erreur", "Solde insuffisant pour le virement et les frais (" + frais + " FCFA).", Alert.AlertType.ERROR);
                         return;
                     }
+                    
                     transaction.setCompteDestination(dest);
-                    source.setSolde(source.getSolde() - montant);
+                    source.setSolde(source.getSolde() - (montant + frais));
                     dest.setSolde(dest.getSolde() + montant);
+                    
+                    if (frais > 0) {
+                        FraisBancaire fb = new FraisBancaire(source, TypeFrais.VIREMENT, frais);
+                        fraisRepository.insert(fb);
+                    }
+                    
                     compteRepository.update(dest);
                     break;
             }
@@ -219,7 +242,19 @@ public class TransactionController implements Initializable {
             compteRepository.update(source);
             transactionRepository.insert(transaction);
             
-            showAlert("Succès", "Transaction effectuée avec succès.", Alert.AlertType.INFORMATION);
+            String message = String.format("Transaction de %d FCFA (%s) effectuée sur le compte %s.", 
+                    montant, type, source.getNumero());
+            NotificationUtils.showPopup("Succès", message, AlertType.INFORMATION);
+            
+            // Simulation email au client
+            if (source.getClient() != null) {
+                NotificationUtils.sendEmailSimulation(
+                    source.getClient().getEmail(),
+                    "Avis de transaction - My Bank",
+                    "Bonjour " + source.getClient().getPrenom() + ",\n\n" + message + "\n\nMerci de votre confiance."
+                );
+            }
+
             handleClear(null);
             loadTransactions();
             loadComptes(); // Refresh balances in combos

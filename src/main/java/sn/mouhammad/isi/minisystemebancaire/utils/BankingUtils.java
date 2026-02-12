@@ -40,4 +40,20 @@ public class BankingUtils {
         }
         return sb.toString();
     }
+    /**
+     * Calcule les frais bancaires selon le type et le montant de la transaction.
+     * @param montant Transaction
+     * @param type Type de frais
+     * @return Le montant des frais
+     */
+    public static int calculerFrais(int montant, sn.mouhammad.isi.minisystemebancaire.enumeration.TypeFrais type) {
+        switch (type) {
+            case TENUE_COMPTE: return 1000;
+            case VIREMENT: return (int) (montant * 0.01); // 1%
+            case RETRAIT_GAB: return 500;
+            case CARTE: return 5000;
+            case INCIDENT: return 2000;
+            default: return 0;
+        }
+    }
 }

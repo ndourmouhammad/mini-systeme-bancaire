@@ -5,6 +5,7 @@ import sn.mouhammad.isi.minisystemebancaire.entity.Transaction;
 import sn.mouhammad.isi.minisystemebancaire.repository.interfaces.ITransaction;
 import sn.mouhammad.isi.minisystemebancaire.utils.JPAUtil;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class TransactionRepository implements ITransaction {
@@ -49,6 +50,14 @@ public class TransactionRepository implements ITransaction {
     public List<Transaction> getTransactionsByCompte(int compteId) {
         return em.createQuery("from Transaction t where t.compteSource.id = :compteId or t.compteDestination.id = :compteId", Transaction.class)
                 .setParameter("compteId", compteId)
+                .getResultList();
+    }
+
+    @Override
+    public List<Transaction> getTransactionsByDateRange(LocalDateTime start, LocalDateTime end) {
+        return em.createQuery("from Transaction t where t.date between :start and :end", Transaction.class)
+                .setParameter("start", start)
+                .setParameter("end", end)
                 .getResultList();
     }
 }

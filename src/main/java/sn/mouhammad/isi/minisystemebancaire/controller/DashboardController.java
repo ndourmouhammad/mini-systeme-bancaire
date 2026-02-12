@@ -41,11 +41,16 @@ public class DashboardController {
         mainBorderPane.setCenter(welcomeBox);
     }
 
+    @FXML
+    public void initialize() {
+        afficherDashboard();
+    }
+
     // --- ACTIONS DES BOUTONS DU MENU ---
 
     @FXML
     public void afficherDashboard() {
-        showWelcomeScreen();
+        loadView("AdminDashboard.fxml");
     }
 
     @FXML
@@ -74,14 +79,23 @@ public class DashboardController {
     }
 
     @FXML
+    public void afficherTickets() {
+        loadView("Tickets.fxml");
+    }
+
+    @FXML
+    public void afficherRapports() {
+        loadView("Rapports.fxml");
+    }
+
+    @FXML
     public void afficherAdmin() {
-        // Pour l'instant on affiche un message
+        // Rediriger vers les paramètres ou une autre vue admin si nécessaire
+        // Pour l'instant on garde vide ou on affiche un message
         VBox messageBox = new VBox(20);
         messageBox.setAlignment(javafx.geometry.Pos.CENTER);
-        
-        Label messageLabel = new Label("Module Admin - En cours de développement");
+        Label messageLabel = new Label("Module Admin - Réservé pour une utilisation future");
         messageLabel.setStyle("-fx-text-fill: #7f8c8d; -fx-font-size: 16px;");
-        
         messageBox.getChildren().add(messageLabel);
         mainBorderPane.setCenter(messageBox);
     }

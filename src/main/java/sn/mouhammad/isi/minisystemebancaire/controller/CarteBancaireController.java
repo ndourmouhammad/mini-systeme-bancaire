@@ -11,6 +11,8 @@ import sn.mouhammad.isi.minisystemebancaire.enumeration.StatutCarte;
 import sn.mouhammad.isi.minisystemebancaire.repository.implement.CarteBancaireRepository;
 import sn.mouhammad.isi.minisystemebancaire.repository.implement.CompteRepository;
 import sn.mouhammad.isi.minisystemebancaire.utils.BankingUtils;
+import sn.mouhammad.isi.minisystemebancaire.utils.NotificationUtils;
+import javafx.scene.control.Alert.AlertType;
 
 import java.time.LocalDateTime;
 
@@ -86,9 +88,19 @@ public class CarteBancaireController {
         numeroField.setText(numero);
         cvvField.setText(cvv);
         
+        NotificationUtils.showPopup("Succès", "Carte bancaire créée avec succès.", AlertType.INFORMATION);
+        
+        // Simulation email
+        if (compte.getClient() != null) {
+            NotificationUtils.sendEmailSimulation(
+                compte.getClient().getEmail(),
+                "Nouvelle carte bancaire - My Bank",
+                "Bonjour " + compte.getClient().getPrenom() + ",\n\nVotre nouvelle carte bancaire portant le numéro " + numero + " a été créée avec succès.\nDate d'expiration : " + expiration + "\n\nMerci de votre confiance."
+            );
+        }
+
         loadCartes();
         handleClear();
-        showInfo("Succès", "Carte bancaire créée avec succès.");
     }
 
     @FXML
